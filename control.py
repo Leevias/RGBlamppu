@@ -1,8 +1,12 @@
 import time
 import pifacedigitalio
 import tinytuya
+import json
 
-rgblight = tinytuya.BulbDevice('lights device id', 'lights ip adress', 'LOCAL_KEY(difficult to find)')
+with open("config.json") as f:
+    cfg = json.load(f)
+
+rgblight = tinytuya.BulbDevice(cfg['id'], cfg['ip'], cfg['key'])
 rgblight.set_version(3.5)
 input_scanner = pifacedigitalio.InputEventListener()
 run = True
