@@ -1,7 +1,7 @@
+import time
 import pifacedigitalio
 import tinytuya
 import json
-brightness = 0
 
 # Load configuration from config.json
 # This is so the secret key is not in the code, but in a separate file that is not uploaded to github.
@@ -15,6 +15,7 @@ input_listener = pifacedigitalio.InputEventListener()
 
 #this might work... need to test
 def adjust_brightness():
+    global brightness
     brightness += 10
     if brightness > 100:
         brightness = 10
@@ -38,6 +39,6 @@ input_listener.activate()
 
 try:
     while True:
-        time.sleep(1)        
+        time.sleep(1)
 except KeyboardInterrupt:
         input_listener.deactivate()
