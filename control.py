@@ -2,6 +2,7 @@ import time
 import pifacedigitalio
 import tinytuya
 import json
+brightness = 0
 
 # Load configuration from config.json
 # This is so the secret key is not in the code, but in a separate file that is not uploaded to github.
