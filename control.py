@@ -17,9 +17,9 @@ input_listener = pifacedigitalio.InputEventListener()
 #this might work... need to test
 def adjust_brightness():
     global brightness
-    brightness += 10
-    if brightness > 100:
-        brightness = 10
+    brightness += 100
+    if brightness > 1000:
+        brightness = 100
 
     rgblight.set_brightness(brightness)
 
