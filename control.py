@@ -24,19 +24,19 @@ def adjust_brightness():
     rgblight.set_brightness(brightness)
 
 def red_light():
+    rgblight.set_colour(255, 0, 0)
     global brightness
     rgblight.set_brightness(brightness)
-    rgblight.set_colour(255, 0, 0)
 
 def green_light():
+    rgblight.set_colour(0, 255, 0)
     global brightness
     rgblight.set_brightness(brightness)
-    rgblight.set_colour(0, 255, 0)
 
 def blue_light():
+    rgblight.set_colour(0, 0, 255)
     global brightness
     rgblight.set_brightness(brightness)
-    rgblight.set_colour(0, 0, 255)
 
 input_listener.register(0, pifacedigitalio.IODIR_RISING_EDGE, lambda event: red_light())  # Red
 input_listener.register(1, pifacedigitalio.IODIR_RISING_EDGE, lambda event: green_light())  # Green
